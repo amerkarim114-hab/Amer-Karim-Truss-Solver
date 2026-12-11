@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim Truss Solver</title>
+<meta name="description" content="Amer Karim Truss Solver: member forces and reactions for statically determinate 2D trusses, with the equilibrium residual shown for every case.">
+<style>
+  :root{
+    --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fb; --card:#ffffff;
+    --accent:#4f46e5; --tension:#0f766e; --compression:#b91c1c; --zero:#9ca3af;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif}
+  header{padding:28px 20px 18px;background:linear-gradient(180deg,#ffffff, #f7f8fb);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0}
+  .sub .ar{font-size:17px;color:#374151}
+  main{padding:22px 20px 40px}
+  .strip{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+  .chip b{font-variant-numeric:tabular-nums}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:18px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+        box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{margin:0 0 2px;font-size:19px}
+  .card .ar{color:var(--muted);font-size:14px;margin:0 0 10px}
+  .card p.note{margin:0 0 12px;color:#374151;font-size:14.5px}
+  svg{width:100%;height:auto;display:block;background:#fbfbfd;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+  th,td{text-align:right;padding:5px 6px;border-bottom:1px solid #f1f2f6;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .t{color:var(--tension);font-weight:600}
+  .c{color:var(--compression);font-weight:600}
+  .z{color:var(--zero)}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+  .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .bad{border-color:#fecaca;background:#fff7f7}
+  .bad .why{color:#991b1b;font-size:14px;margin-top:8px}
+  .rx{font-size:13.5px;color:#374151;margin-top:8px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;color:var(--muted);font-size:13px}
+  code{background:#eef0f6;border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>Amer Karim</b><span style="color:#9ca3af">/</span><span style="font-size:14px;color:var(--muted)">engineering tools</span></div>
+    <h1>Truss Solver</h1>
+    <p class="sub"><span class="ar">حاسبة الجمالونات: قوى الأعضاء وردود الأفعال</span> · statically determinate 2D trusses, solved as one equilibrium system</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--tension)"></i>tension (+) pulls the joint</span>
+    <span><i class="dot" style="background:var(--compression)"></i>compression (−) pushes the joint</span>
+    <span><i class="dot" style="background:var(--zero)"></i>zero force</span>
+  </div>
+  <div class="grid" id="grid"><p class="sub">Loading the solver output…</p></div>
+  <footer>
+    Every figure on this page is produced by the C++ solver in <code>src/truss.cpp</code> through
+    <code>tools/gen_demo.py</code>. Built by <b>Amer Karim</b> · MIT License ·
+    <a href="https://github.com/amerkarim114-hab/Amer-Karim-Truss-Solver">source</a>
+  </footer>
+</main>
+<script>
+const fmt = (v, d = 2) => (Math.abs(v) < 5e-10 ? 0 : v).toFixed(d);
+
+function svgFor(result) {
+  const nodes = result.nodes || [];
+  if (!nodes.length) return "";
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const spanX = Math.max(maxX - minX, 1e-6), spanY = Math.max(maxY - minY, 1e-6);
+  const W = 360, H = 220, pad = 46;
+  const s = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+  const px = x => pad + (x - minX) * s + ((W - 2 * pad) - spanX * s) / 2;
+  const py = y => H - pad - (y - minY) * s - ((H - 2 * pad) - spanY * s) / 2;
+  const parts = [];
+  const col = f => (f > 1e-9 ? "var(--tension)" : f < -1e-9 ? "var(--compression)" : "var(--zero)");
+  for (const m of result.members || []) {
+    const a = nodes[m.a], b = nodes[m.b];
+    parts.push(`<line x1="${px(a.x).toFixed(1)}" y1="${py(a.y).toFixed(1)}" x2="${px(b.x).toFixed(1)}" y2="${py(b.y).toFixed(1)}" stroke="${col(m.force)}" stroke-width="${Math.abs(m.force) > 1e-9 ? 3 : 1.6}" stroke-linecap="round"/>`);
+    const mx = (px(a.x) + px(b.x)) / 2, my = (py(a.y) + py(b.y)) / 2;
+    parts.push(`<text x="${mx.toFixed(1)}" y="${(my - 5).toFixed(1)}" font-size="10.5" fill="${col(m.force)}" text-anchor="middle">${fmt(m.force, 1)}</text>`);
+  }
+  nodes.forEach((n, i) => {
+    const x = px(n.x), y = py(n.y);
+    parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#111827"/>`);
+    parts.push(`<text x="${(x + 7).toFixed(1)}" y="${(y - 7).toFixed(1)}" font-size="9.5" fill="#6b7280">${i}</text>`);
+    if (n.support === "pin" || n.support === "roller") {
+      parts.push(`<path d="M ${x - 9} ${y + 15} L ${x + 9} ${y + 15} L ${x} ${y + 2} Z" fill="none" stroke="#374151" stroke-width="1.6"/>`);
+      parts.push(`<line x1="${x - 12}" y1="${y + 15}" x2="${x + 12}" y2="${y + 15}" stroke="#374151" stroke-width="1.6"/>`);
+      if (n.support === "roller") {
+        parts.push(`<circle cx="${x - 5}" cy="${y + 18}" r="2.4" fill="none" stroke="#374151"/>`);
+        parts.push(`<circle cx="${x + 5}" cy="${y + 18}" r="2.4" fill="none" stroke="#374151"/>`);
+      }
+    } else if (n.support === "roller_x") {
+      parts.push(`<path d="M ${x - 15} ${y - 9} L ${x - 15} ${y + 9} L ${x - 2} ${y} Z" fill="none" stroke="#374151" stroke-width="1.6"/>`);
+      parts.push(`<line x1="${x - 15}" y1="${y - 12}" x2="${x - 15}" y2="${y + 12}" stroke="#374151" stroke-width="1.6"/>`);
+    }
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="truss diagram">${parts.join("")}</svg>`;
+}
+
+function card(t) {
+  const r = t.result || {};
+  const ok = r.status === "ok";
+  const head = `<h2>${t.name}</h2><p class="ar">${t.arabic || ""}</p><p class="note">${t.note || ""}</p>`;
+  if (!ok) {
+    return `<article class="card bad">${head}<div class="why"><b>Refused:</b> ${r.status} — ${r.message || ""}</div>
+      <div class="meta"><span>members <b>${(t.input.members || "").split(";").filter(Boolean).length}</b></span>
+      <span>equations <b>${r.equations ?? "—"}</b></span><span>unknowns <b>${r.unknowns ?? "—"}</b></span></div></article>`;
+  }
+  const rows = (r.members || []).map((m, k) => {
+    const cls = m.force > 1e-9 ? "t" : m.force < -1e-9 ? "c" : "z";
+    return `<tr><td>${k} <span style="color:#9ca3af">(${m.a}–${m.b})</span></td><td>${fmt(m.length, 3)}</td>
+      <td class="${cls}">${fmt(m.force, 3)}</td><td class="${cls}">${m.state}</td></tr>`;
+  }).join("");
+  const rx = (r.reaction_list || []).map(x => `R${x.axis} at node ${x.node} = <b>${fmt(x.value, 3)}</b> kN`).join(" · ");
+  return `<article class="card">${head}${svgFor(r)}
+    <table><thead><tr><th>member</th><th>length m</th><th>force kN</th><th>state</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="rx">${rx}</div>
+    <div class="meta"><span>max tension <b>${fmt(r.max_tension, 2)}</b> kN</span>
+      <span>max compression <b>${fmt(r.max_compression, 2)}</b> kN</span>
+      <span>residual <b>${(r.max_residual ?? 0).toExponential(1)}</b></span></div></article>`;
+}
+
+fetch("demo_data.json").then(r => r.json()).then(data => {
+  const list = data.trusses || [];
+  const solved = list.filter(t => t.result && t.result.status === "ok");
+  const members = solved.reduce((a, t) => a + (t.result.members || []).length, 0);
+  const worst = solved.reduce((a, t) => Math.min(a, t.result.max_compression || 0), 0);
+  document.getElementById("strip").innerHTML = [
+    `<span class="chip">cases <b>${list.length}</b></span>`,
+    `<span class="chip">solved <b>${solved.length}</b></span>`,
+    `<span class="chip">refused <b>${list.length - solved.length}</b></span>`,
+    `<span class="chip">members checked <b>${members}</b></span>`,
+    `<span class="chip">worst compression <b>${fmt(worst, 1)}</b> kN</span>`,
+  ].join("");
+  document.getElementById("grid").innerHTML = list.map(card).join("");
+  document.getElementById("grid").insertAdjacentHTML("afterend",
+    `<p class="sub" style="margin-top:18px;font-size:13px">Generated ${data.generated_at} from ${data.source}.</p>`);
+}).catch(e => {
+  document.getElementById("grid").innerHTML =
+    `<p class="sub">The data file did not load (${e.message}). Open this page from the live site, not from disk.</p>`;
+});
+</script>
+</body>
+</html>
