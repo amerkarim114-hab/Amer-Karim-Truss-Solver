@@ -73,7 +73,8 @@
   </footer>
 </main>
 <script>
-const fmt = (v, d = 2) => (Math.abs(v) < 5e-10 ? 0 : v).toFixed(d);
+const num = v => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const fmt = (v, d = 2) => (Math.abs(num(v)) < 5e-10 ? 0 : num(v)).toFixed(d);
 
 function svgFor(result) {
   const nodes = result.nodes || [];
@@ -131,8 +132,8 @@ function card(t) {
   return `<article class="card">${head}${svgFor(r)}
     <table><thead><tr><th>member</th><th>length m</th><th>force kN</th><th>state</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="rx">${rx}</div>
-    <div class="meta"><span>max tension <b>${fmt(r.max_tension, 2)}</b> kN</span>
-      <span>max compression <b>${fmt(r.max_compression, 2)}</b> kN</span>
+    <div class="meta"><span>max tension <b>${fmt((r.max_tension || {}).force, 2)}</b> kN</span>
+      <span>max compression <b>${fmt((r.max_compression || {}).force, 2)}</b> kN</span>
       <span>residual <b>${(r.max_residual ?? 0).toExponential(1)}</b></span></div></article>`;
 }
 
@@ -140,7 +141,7 @@ fetch("demo_data.json").then(r => r.json()).then(data => {
   const list = data.trusses || [];
   const solved = list.filter(t => t.result && t.result.status === "ok");
   const members = solved.reduce((a, t) => a + (t.result.members || []).length, 0);
-  const worst = solved.reduce((a, t) => Math.min(a, t.result.max_compression || 0), 0);
+  const worst = solved.reduce((a, t) => Math.min(a, ((t.result.max_compression || {}).force || 0)), 0);
   document.getElementById("strip").innerHTML = [
     `<span class="chip">cases <b>${list.length}</b></span>`,
     `<span class="chip">solved <b>${solved.length}</b></span>`,
