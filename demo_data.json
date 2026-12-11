@@ -1,0 +1,786 @@
+{
+  "project": "Amer Karim Truss Solver",
+  "generated_by": "tools/gen_demo.py",
+  "generated_at": "2026-12-11T09:49:57+00:00",
+  "source": "build/truss (C++ solver in src/truss.cpp)",
+  "trusses": [
+    {
+      "name": "Roof triangle",
+      "arabic": "\u062c\u0645\u0644\u0648\u0646 \u0645\u062b\u0644\u062b \u0628\u0633\u064a\u0637",
+      "note": "Pin and roller supports, 10 kN down at the apex. The two rafters share the load in compression and the bottom tie holds them apart.",
+      "input": {
+        "nodes": "0,0,pin;4,0,roller;2,3,free",
+        "members": "0-2;1-2;0-1",
+        "loads": "2:0,-10"
+      },
+      "result": {
+        "status": "ok",
+        "message": "",
+        "equations": 6,
+        "unknowns": 6,
+        "reactions": 3,
+        "max_residual": 4.440892099e-16,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "support": "roller"
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "a": 0,
+            "b": 2,
+            "length": 3.605551275,
+            "force": -6.009252126,
+            "state": "compression"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "length": 3.605551275,
+            "force": -6.009252126,
+            "state": "compression"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "length": 4,
+            "force": 3.333333333,
+            "state": "tension"
+          }
+        ],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": 0
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": 5
+          },
+          {
+            "node": 1,
+            "axis": "y",
+            "value": 5
+          }
+        ],
+        "max_tension": {
+          "member": 2,
+          "force": 3.333333333
+        },
+        "max_compression": {
+          "member": 0,
+          "force": -6.009252126
+        }
+      }
+    },
+    {
+      "name": "Warren truss, 4 panels",
+      "arabic": "\u062c\u0645\u0644\u0648\u0646 \u0648\u0627\u0631\u0646 \u0628\u0623\u0631\u0628\u0639 \u0628\u0644\u0627\u0637\u0627\u062a",
+      "note": "Symmetric bridge, 24 kN spread over the top chord. Diagonals alternate tension and compression.",
+      "input": {
+        "nodes": "0,0,pin;2,0,free;4,0,free;6,0,free;8,0,roller;1,2,free;3,2,free;5,2,free;7,2,free",
+        "members": "0-1;5-6;0-5;1-5;1-2;6-7;1-6;2-6;2-3;7-8;2-7;3-7;3-4;3-8;4-8",
+        "loads": "5:0,6;6:0,6;7:0,6;8:0,6"
+      },
+      "result": {
+        "status": "ok",
+        "message": "",
+        "equations": 18,
+        "unknowns": 18,
+        "reactions": 3,
+        "max_residual": 1.875658206e-15,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "support": "roller"
+          },
+          {
+            "x": 1,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 5,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 7,
+            "y": 2,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "a": 0,
+            "b": 1,
+            "length": 2,
+            "force": -6,
+            "state": "compression"
+          },
+          {
+            "a": 5,
+            "b": 6,
+            "length": 2,
+            "force": 9,
+            "state": "tension"
+          },
+          {
+            "a": 0,
+            "b": 5,
+            "length": 2.236067977,
+            "force": 13.41640786,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 5,
+            "length": 2.236067977,
+            "force": -6.708203932,
+            "state": "compression"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "length": 2,
+            "force": -12,
+            "state": "compression"
+          },
+          {
+            "a": 6,
+            "b": 7,
+            "length": 2,
+            "force": 12,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 6,
+            "length": 2.236067977,
+            "force": 6.708203932,
+            "state": "tension"
+          },
+          {
+            "a": 2,
+            "b": 6,
+            "length": 2.236067977,
+            "force": -2.220446049e-16,
+            "state": "zero"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "length": 2,
+            "force": -12,
+            "state": "compression"
+          },
+          {
+            "a": 7,
+            "b": 8,
+            "length": 2,
+            "force": 9,
+            "state": "tension"
+          },
+          {
+            "a": 2,
+            "b": 7,
+            "length": 2.236067977,
+            "force": -2.220446049e-16,
+            "state": "zero"
+          },
+          {
+            "a": 3,
+            "b": 7,
+            "length": 2.236067977,
+            "force": 6.708203932,
+            "state": "tension"
+          },
+          {
+            "a": 3,
+            "b": 4,
+            "length": 2,
+            "force": -6,
+            "state": "compression"
+          },
+          {
+            "a": 3,
+            "b": 8,
+            "length": 2.236067977,
+            "force": -6.708203932,
+            "state": "compression"
+          },
+          {
+            "a": 4,
+            "b": 8,
+            "length": 2.236067977,
+            "force": 13.41640786,
+            "state": "tension"
+          }
+        ],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": 0
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": -12
+          },
+          {
+            "node": 4,
+            "axis": "y",
+            "value": -12
+          }
+        ],
+        "max_tension": {
+          "member": 2,
+          "force": 13.41640786
+        },
+        "max_compression": {
+          "member": 4,
+          "force": -12
+        }
+      }
+    },
+    {
+      "name": "Warren truss, uneven load",
+      "arabic": "\u062d\u0645\u0644 \u063a\u064a\u0631 \u0645\u0646\u062a\u0638\u0645",
+      "note": "The same family with the load off centre, so the reactions are no longer equal. Check that the two reactions still add up to the total load.",
+      "input": {
+        "nodes": "0,0,pin;2,0,free;4,0,free;6,0,free;8,0,free;10,0,free;12,0,roller;1,2,free;3,2,free;5,2,free;7,2,free;9,2,free;11,2,free",
+        "members": "0-1;7-8;0-7;1-7;1-2;8-9;1-8;2-8;2-3;9-10;2-9;3-9;3-4;10-11;3-10;4-10;4-5;11-12;4-11;5-11;5-6;5-12;6-12",
+        "loads": "7:0,8;9:0,12;11:0,8"
+      },
+      "result": {
+        "status": "ok",
+        "message": "",
+        "equations": 26,
+        "unknowns": 26,
+        "reactions": 3,
+        "max_residual": 5.329070518e-15,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 8,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 10,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 12,
+            "y": 0,
+            "support": "roller"
+          },
+          {
+            "x": 1,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 3,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 5,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 7,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 9,
+            "y": 2,
+            "support": "free"
+          },
+          {
+            "x": 11,
+            "y": 2,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "a": 0,
+            "b": 1,
+            "length": 2,
+            "force": -8.166666667,
+            "state": "compression"
+          },
+          {
+            "a": 7,
+            "b": 8,
+            "length": 2,
+            "force": 12.33333333,
+            "state": "tension"
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "length": 2.236067977,
+            "force": 18.26122182,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "length": 2.236067977,
+            "force": -9.316949906,
+            "state": "compression"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "length": 2,
+            "force": -16.5,
+            "state": "compression"
+          },
+          {
+            "a": 8,
+            "b": 9,
+            "length": 2,
+            "force": 20.66666667,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 8,
+            "length": 2.236067977,
+            "force": 9.316949906,
+            "state": "tension"
+          },
+          {
+            "a": 2,
+            "b": 8,
+            "length": 2.236067977,
+            "force": -9.316949906,
+            "state": "compression"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "length": 2,
+            "force": -24.83333333,
+            "state": "compression"
+          },
+          {
+            "a": 9,
+            "b": 10,
+            "length": 2,
+            "force": 23,
+            "state": "tension"
+          },
+          {
+            "a": 2,
+            "b": 9,
+            "length": 2.236067977,
+            "force": 9.316949906,
+            "state": "tension"
+          },
+          {
+            "a": 3,
+            "b": 9,
+            "length": 2.236067977,
+            "force": 4.099457959,
+            "state": "tension"
+          },
+          {
+            "a": 3,
+            "b": 4,
+            "length": 2,
+            "force": -21.16666667,
+            "state": "compression"
+          },
+          {
+            "a": 10,
+            "b": 11,
+            "length": 2,
+            "force": 19.33333333,
+            "state": "tension"
+          },
+          {
+            "a": 3,
+            "b": 10,
+            "length": 2.236067977,
+            "force": -4.099457959,
+            "state": "compression"
+          },
+          {
+            "a": 4,
+            "b": 10,
+            "length": 2.236067977,
+            "force": 4.099457959,
+            "state": "tension"
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "length": 2,
+            "force": -17.5,
+            "state": "compression"
+          },
+          {
+            "a": 11,
+            "b": 12,
+            "length": 2,
+            "force": 11.66666667,
+            "state": "tension"
+          },
+          {
+            "a": 4,
+            "b": 11,
+            "length": 2.236067977,
+            "force": -4.099457959,
+            "state": "compression"
+          },
+          {
+            "a": 5,
+            "b": 11,
+            "length": 2.236067977,
+            "force": 13.04372987,
+            "state": "tension"
+          },
+          {
+            "a": 5,
+            "b": 6,
+            "length": 2,
+            "force": -5.833333333,
+            "state": "compression"
+          },
+          {
+            "a": 5,
+            "b": 12,
+            "length": 2.236067977,
+            "force": -13.04372987,
+            "state": "compression"
+          },
+          {
+            "a": 6,
+            "b": 12,
+            "length": 2.236067977,
+            "force": 13.04372987,
+            "state": "tension"
+          }
+        ],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": 0
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": -16.33333333
+          },
+          {
+            "node": 6,
+            "axis": "y",
+            "value": -11.66666667
+          }
+        ],
+        "max_tension": {
+          "member": 9,
+          "force": 23
+        },
+        "max_compression": {
+          "member": 8,
+          "force": -24.83333333
+        }
+      }
+    },
+    {
+      "name": "Cantilever bracket",
+      "arabic": "\u0643\u062a\u064a\u0641\u0629 \u0643\u0627\u0628\u0648\u0644\u064a\u0629",
+      "note": "A bracket bolted to a wall: a pin plus a horizontal roller. The load hangs 1 m below the wall line.",
+      "input": {
+        "nodes": "0,0,pin;0,-2,rollerx;2,-1,free",
+        "members": "0-1;0-2;1-2",
+        "loads": "2:0,-10"
+      },
+      "result": {
+        "status": "ok",
+        "message": "",
+        "equations": 6,
+        "unknowns": 6,
+        "reactions": 3,
+        "max_residual": 0,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 0,
+            "y": -2,
+            "support": "roller_x"
+          },
+          {
+            "x": 2,
+            "y": -1,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "a": 0,
+            "b": 1,
+            "length": 2,
+            "force": 5,
+            "state": "tension"
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "length": 2.236067977,
+            "force": 11.18033989,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "length": 2.236067977,
+            "force": -11.18033989,
+            "state": "compression"
+          }
+        ],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": -10
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": 10
+          },
+          {
+            "node": 1,
+            "axis": "x",
+            "value": 10
+          }
+        ],
+        "max_tension": {
+          "member": 1,
+          "force": 11.18033989
+        },
+        "max_compression": {
+          "member": 2,
+          "force": -11.18033989
+        }
+      }
+    },
+    {
+      "name": "Two bar hanger",
+      "arabic": "\u062a\u0639\u0644\u064a\u0642 \u0628\u0639\u0636\u0648\u064a\u0646",
+      "note": "A load hanging between two pins. Both bars work in tension, and each carries 7.07 kN for a 10 kN load.",
+      "input": {
+        "nodes": "0,0,pin;4,0,pin;2,-2,free",
+        "members": "0-2;1-2",
+        "loads": "2:0,-10"
+      },
+      "result": {
+        "status": "ok",
+        "message": "",
+        "equations": 6,
+        "unknowns": 6,
+        "reactions": 4,
+        "max_residual": 0,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 4,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 2,
+            "y": -2,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "a": 0,
+            "b": 2,
+            "length": 2.828427125,
+            "force": 7.071067812,
+            "state": "tension"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "length": 2.828427125,
+            "force": 7.071067812,
+            "state": "tension"
+          }
+        ],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": -5
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": 5
+          },
+          {
+            "node": 1,
+            "axis": "x",
+            "value": 5
+          },
+          {
+            "node": 1,
+            "axis": "y",
+            "value": 5
+          }
+        ],
+        "max_tension": {
+          "member": 0,
+          "force": 7.071067812
+        },
+        "max_compression": {
+          "member": -1,
+          "force": 0
+        }
+      }
+    },
+    {
+      "name": "Flat three bar chain",
+      "arabic": "\u062d\u0627\u0644\u0629 \u0641\u0627\u0633\u062f\u0629 (\u0622\u0644\u064a\u0629)",
+      "note": "Every member lies on one line, so a vertical load has no load path. The solver refuses it instead of returning numbers that look fine.",
+      "input": {
+        "nodes": "0,0,pin;1,0,free;2,0,roller",
+        "members": "0-1;1-2;0-2",
+        "loads": "1:0,-1"
+      },
+      "result": {
+        "status": "singular",
+        "message": "equilibrium matrix is singular: the members cannot carry this load path",
+        "equations": 6,
+        "unknowns": 6,
+        "reactions": 3,
+        "max_residual": 0,
+        "nodes": [
+          {
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "support": "free"
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "support": "roller"
+          }
+        ],
+        "members": [],
+        "reaction_list": [
+          {
+            "node": 0,
+            "axis": "x",
+            "value": 0
+          },
+          {
+            "node": 0,
+            "axis": "y",
+            "value": 0
+          },
+          {
+            "node": 2,
+            "axis": "y",
+            "value": 0
+          }
+        ],
+        "max_tension": {
+          "member": -1,
+          "force": 0
+        },
+        "max_compression": {
+          "member": -1,
+          "force": 0
+        }
+      }
+    }
+  ]
+}
